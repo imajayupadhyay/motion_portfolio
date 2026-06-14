@@ -88,7 +88,7 @@ export default function About({ data }) {
           <h2 className="about__statement display">
             {words.map((w, i) => (
               <span key={i} className={`about__word${emph.has(i) ? ' is-emph' : ''}`}>
-                {w}{' '}
+                {w}
               </span>
             ))}
           </h2>

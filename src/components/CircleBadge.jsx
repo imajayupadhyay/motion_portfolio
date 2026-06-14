@@ -1,6 +1,7 @@
 /**
- * Rotating circular text badge with a gradient arrow at its centre.
- * The ring text spins continuously (CSS); the arrow nods on hover.
+ * Rotating circular text badge. The ring text, the centre disc, and the arrow
+ * all live in the same SVG coordinate space (centre = 100,100), so they are
+ * mathematically concentric regardless of element box sizing.
  */
 export default function CircleBadge({ text }) {
   return (
@@ -12,6 +13,8 @@ export default function CircleBadge({ text }) {
             d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"
           />
         </defs>
+
+        {/* spinning ring text */}
         <g className="badge__rot">
           <text className="badge__text">
             <textPath href="#badge-circle" startOffset="0">
@@ -19,12 +22,19 @@ export default function CircleBadge({ text }) {
             </textPath>
           </text>
         </g>
+
+        {/* concentric centre disc + arrow */}
+        <circle className="badge__disc" cx="100" cy="100" r="42" stroke="url(#aurora)" strokeWidth="1.6" />
+        <path
+          className="badge__arrow"
+          d="M88,112 L112,88 M97,88 H112 V103"
+          fill="none"
+          stroke="url(#aurora)"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
-      <span className="badge__center">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="url(#aurora)">
-          <path d="M7 17L17 7M9 7h8v8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
     </div>
   )
 }

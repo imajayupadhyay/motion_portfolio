@@ -435,20 +435,13 @@
   fill: var(--ink-soft);
   text-transform: uppercase;
 }
-.badge__center {
-  position: absolute;
-  width: 42%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background:
-    linear-gradient(var(--paper), var(--paper)) padding-box,
-    var(--aurora) border-box;
-  border: 1.5px solid transparent;
+.badge__disc { fill: var(--paper); }
+.badge__arrow {
+  transform-box: fill-box;
+  transform-origin: center;
   transition: transform 0.5s var(--ease);
 }
-.badge:hover .badge__center { transform: rotate(45deg) scale(1.06); }
+.badge:hover .badge__arrow { transform: rotate(45deg) scale(1.12); }
 @keyframes badge-spin { to { transform: rotate(360deg); } }
 
 /* Statement */
@@ -457,7 +450,7 @@
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
-.about__word { display: inline-block; }
+.about__word { display: inline-block; margin-right: 0.26em; }
 .about__word.is-emph {
   background: var(--aurora);
   background-size: 200% 100%;
