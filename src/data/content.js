@@ -36,7 +36,7 @@ export const content = {
       'I build secure, compliant digital infrastructure for the Government of India — and steward the responsible adoption of AI across the public sector.',
     tags: ['Nodal Officer · AI Governance', 'Digital Transformation', 'Mission-Critical Systems'],
     portrait: '/photos/hero.jpg',
-    portraitCaption: 'BBMB · 50 Years of National Service',
+    portraitCaption: 'AI Conference & Workshop · Speaking on AI',
   },
 
   gallery: {

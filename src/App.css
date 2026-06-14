@@ -317,7 +317,6 @@
   top: -9%;
   object-fit: cover;
   object-position: center 18%;
-  image-orientation: none; /* pixels are already upright; ignore stray EXIF tag */
   will-change: transform;
 }
 .hero__portrait-cap {
