@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback } from 'react'
 
 const getInitial = () =>
-  (typeof document !== 'undefined' && document.documentElement.dataset.theme) || 'light'
+  (typeof document !== 'undefined' && document.documentElement.dataset.theme) || 'dark'
 
 /**
  * Animated light/dark switch. On toggle it uses the View Transitions API to

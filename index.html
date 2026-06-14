@@ -14,11 +14,11 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem('theme');
-          if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          // Dark is the default; only an explicit saved choice overrides it.
+          var t = localStorage.getItem('theme') || 'dark';
           document.documentElement.dataset.theme = t;
         } catch (e) {
-          document.documentElement.dataset.theme = 'light';
+          document.documentElement.dataset.theme = 'dark';
         }
       })();
     </script>
