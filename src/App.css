@@ -502,7 +502,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: auto;
+  margin-bottom: 1.8rem;
 }
 .exp-card__no { color: var(--ink-faint); transition: color 0.5s; }
 .exp-card__arrow {
@@ -514,7 +514,7 @@
   font-family: var(--f-display);
   font-weight: 400;
   font-size: 1.7rem;
-  margin: 2.4rem 0 0.9rem;
+  margin: 0 0 0.8rem;
   letter-spacing: -0.01em;
 }
 .exp-card__text {
@@ -905,6 +905,7 @@ body { background: var(--paper); }
 .expertise__cards { background: transparent; border: 0; gap: 1.1rem; }
 .exp-card {
   border-radius: 18px;
+  min-height: 250px;
   background:
     linear-gradient(var(--paper-deep), var(--paper-deep)) padding-box,
     var(--aurora) border-box;
@@ -912,26 +913,19 @@ body { background: var(--paper); }
   backdrop-filter: blur(6px);
   position: relative;
   overflow: hidden;
-  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
-}
-.exp-card::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: var(--aurora);
-  opacity: 0; transition: opacity 0.5s var(--ease);
-  z-index: -1;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), background 0.5s var(--ease);
 }
 .exp-card__no { background: var(--aurora); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 1; }
 .exp-card__arrow { color: var(--g-indigo); }
 .exp-card:hover {
-  background: var(--ink);
+  background: var(--aurora);
+  background-size: 160% 160%;
   border-color: transparent;
   transform: translateY(-6px);
   box-shadow: 0 24px 50px -24px #6d4aff66;
 }
-.exp-card:hover::before { opacity: 1; }
 .exp-card:hover .exp-card__title,
-.exp-card:hover .exp-card__text,
+.exp-card:hover .exp-card__text { color: #fff; -webkit-text-fill-color: #fff; }
 .exp-card:hover .exp-card__no { color: #fff; -webkit-text-fill-color: #fff; }
 .exp-card:hover .exp-card__arrow { color: #fff; }
 
