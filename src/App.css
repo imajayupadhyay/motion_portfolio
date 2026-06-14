@@ -423,26 +423,54 @@
 }
 .about__index { color: var(--ink-faint); }
 
-/* Rotating circular badge */
-.about__badge { width: clamp(160px, 14vw, 210px); will-change: transform; }
-.badge { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
-.badge__svg { width: 100%; height: 100%; overflow: visible; }
-.badge__rot { transform-box: fill-box; transform-origin: center; animation: badge-spin 24s linear infinite; }
-.badge__text {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  fill: var(--ink-soft);
+/* Profile card */
+.about__card {
+  border-radius: 16px;
+  padding: 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    var(--aurora) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: 0 18px 40px -28px #2563eb55;
+}
+.about__card-mark {
+  font-size: 2.6rem;
+  line-height: 1;
+  background: var(--aurora);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aurora-sweep 9s ease-in-out infinite;
+}
+.about__card-id { display: flex; flex-direction: column; gap: 0.4rem; }
+.about__card-name { font-size: 1.3rem; line-height: 1.05; }
+.about__card-role {
+  color: var(--ink-faint);
   text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.68rem;
 }
-.badge__disc { fill: var(--paper); }
-.badge__arrow {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 0.5s var(--ease);
+.about__card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 1.1rem;
 }
-.badge:hover .badge__arrow { transform: rotate(45deg) scale(1.12); }
-@keyframes badge-spin { to { transform: rotate(360deg); } }
+.about__card-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16c784;
+  box-shadow: 0 0 0 0 #16c78499;
+  animation: pulse 2.2s infinite;
+}
 
 /* Statement */
 .about__statement {
@@ -1134,7 +1162,7 @@ body { background: var(--paper); }
     gap: 1.5rem;
   }
   .about__aside-top { flex-direction: column; gap: 0.6rem; }
-  .about__badge { width: 120px; }
+  .about__card { flex: 1; max-width: 280px; }
   .expertise__cards { grid-template-columns: repeat(2, 1fr); }
   .skills__grid { grid-template-columns: 1fr; gap: 3rem; }
 }

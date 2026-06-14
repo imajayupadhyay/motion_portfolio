@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from '../lib/gsap.js'
-import CircleBadge from './CircleBadge.jsx'
 
 /** Returns a Set of word indices that fall inside any emphasis phrase. */
 function emphasisIndices(words, phrases = []) {
@@ -61,11 +60,13 @@ export default function About({ data }) {
         scrollTrigger: { trigger: '.about__body', start: 'top 78%' },
       })
 
-      // Subtle float on the badge as the section scrolls.
-      gsap.to('.about__badge', {
-        yPercent: -22,
-        ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
+      // Card reveal.
+      gsap.from('.about__card', {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.about__card', start: 'top 90%' },
       })
     }, root)
     return () => ctx.revert()
@@ -79,8 +80,16 @@ export default function About({ data }) {
             <span className="eyebrow">{data.about.label}</span>
             <span className="about__index mono">(01)</span>
           </div>
-          <div className="about__badge">
-            <CircleBadge text={data.about.badge} />
+          <div className="about__card">
+            <span className="about__card-mark display">SN</span>
+            <div className="about__card-id">
+              <span className="about__card-name display">{data.meta.name}</span>
+              <span className="about__card-role mono">{data.meta.role}</span>
+            </div>
+            <span className="about__card-status">
+              <i />
+              {data.meta.availabilityNote}
+            </span>
           </div>
         </aside>
 
