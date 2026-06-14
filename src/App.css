@@ -1015,30 +1015,122 @@ body { background: var(--paper); }
 /* Expertise — gradient-bordered glass cards */
 .expertise__cards { background: transparent; border: 0; gap: 1.1rem; }
 .exp-card {
+  --mx: 50%;
+  --my: 0%;
   border-radius: 18px;
   min-height: 250px;
   background:
     linear-gradient(var(--paper-deep), var(--paper-deep)) padding-box,
     var(--aurora) border-box;
+  background-size: 100% 100%, 240% 240%;
   border: 1.5px solid transparent;
   backdrop-filter: blur(6px);
   position: relative;
   overflow: hidden;
-  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), background 0.5s var(--ease);
+  animation: card-shimmer 7s ease-in-out infinite;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), background-color 0.5s var(--ease);
 }
+.exp-card:nth-child(2n) { animation-delay: -2.3s; }
+.exp-card:nth-child(3n) { animation-delay: -4.6s; }
+@keyframes card-shimmer {
+  0%, 100% { background-position: 0% 0%, 0% 50%; }
+  50% { background-position: 0% 0%, 100% 50%; }
+}
+
+/* Drifting glow at rest (keeps the card alive without hover) */
+.exp-card::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  width: 55%;
+  aspect-ratio: 1;
+  top: -14%;
+  left: -8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--g-indigo), transparent 68%);
+  filter: blur(38px);
+  opacity: 0.14;
+  pointer-events: none;
+  animation: card-glow 12s ease-in-out infinite;
+}
+.exp-card:nth-child(even)::after { background: radial-gradient(circle, var(--g-teal), transparent 68%); animation-duration: 15s; }
+@keyframes card-glow {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(85%, 50%); }
+  66% { transform: translate(15%, 130%); }
+}
+
+/* Cursor-following spotlight on hover */
+.exp-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(240px circle at var(--mx) var(--my), #ffffff80, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  mix-blend-mode: soft-light;
+}
+.exp-card:hover::before { opacity: 1; }
+
+/* Keep content above glow + spotlight */
+.exp-card > * { position: relative; z-index: 2; }
+
+/* Growing accent bar at the bottom */
+.exp-card__bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--aurora);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+  z-index: 2;
+}
+.exp-card:hover .exp-card__bar { transform: scaleX(1); }
+
 .exp-card__no { background: var(--aurora); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 1; }
 .exp-card__arrow { color: var(--g-indigo); }
 .exp-card:hover {
   background: var(--aurora);
-  background-size: 160% 160%;
+  background-size: 200% 200%;
   border-color: transparent;
-  transform: translateY(-6px);
-  box-shadow: 0 24px 50px -24px #2563eb66;
+  transform: translateY(-8px);
+  box-shadow: 0 28px 55px -24px #2563eb77;
 }
+.exp-card:hover::after { opacity: 0; }
 .exp-card:hover .exp-card__title,
 .exp-card:hover .exp-card__text { color: #fff; -webkit-text-fill-color: #fff; }
 .exp-card:hover .exp-card__no { color: #fff; -webkit-text-fill-color: #fff; }
-.exp-card:hover .exp-card__arrow { color: #fff; }
+.exp-card:hover .exp-card__arrow { color: #fff; transform: translate(3px, -3px) scale(1.1); }
+
+/* Header: gradient title + drawn underline */
+.expertise__title {
+  background: var(--aurora);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aurora-sweep 9s ease-in-out infinite;
+  width: fit-content;
+}
+.expertise__rule {
+  margin-top: 1.4rem;
+  height: 2px;
+  width: min(420px, 60%);
+  background: var(--line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.expertise__rule span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--aurora);
+}
 
 /* Experience — gradient active company + gradient plus */
 .role.is-active .role__company {
