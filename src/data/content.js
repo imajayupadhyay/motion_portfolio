@@ -41,6 +41,13 @@ export const content = {
     label: 'About',
     statement:
       'Public-sector IT professional and designated Nodal Officer for AI Governance with over eight years managing enterprise systems and critical national power infrastructure.',
+    emphasis: ['Nodal Officer for AI Governance', 'critical national power infrastructure'],
+    badge: 'RESPONSIBLE AI · DIGITAL TRANSFORMATION · PUBLIC-SECTOR IT · ',
+    facts: [
+      { k: 'Based in', v: 'Chandigarh, India' },
+      { k: 'Focus', v: 'AI Governance · e-Governance' },
+      { k: 'Mandate', v: 'IndiaAI Mission · MeitY 2025' },
+    ],
     body: [
       'My work sits where policy meets engineering: leading secure, compliant digital transformation, safeguarding mission-critical data centres, and overseeing strategic government procurement through CPPP and GeM.',
       'I align organisational strategy with national initiatives — the IndiaAI Mission and the MeitY AI Governance Guidelines 2025 — translating ethical frameworks into systems that millions quietly depend on.',
