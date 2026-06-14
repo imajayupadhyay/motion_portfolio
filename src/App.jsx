@@ -5,6 +5,8 @@ import { fetchPortfolio } from './services/api.js'
 import SmoothScroll from './components/SmoothScroll.jsx'
 import Cursor from './components/Cursor.jsx'
 import Preloader from './components/Preloader.jsx'
+import GradientField from './components/GradientField.jsx'
+import AuroraDefs from './components/AuroraDefs.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
@@ -34,6 +36,8 @@ export default function App() {
   return (
     <SmoothScroll paused={!loaded}>
       <Cursor />
+      <AuroraDefs />
+      <GradientField />
       {!loaded && <Preloader greetings={data.greetings} onDone={handleDone} />}
 
       <Navbar data={data} />

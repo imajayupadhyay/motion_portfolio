@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { gsap } from '../lib/gsap.js'
 import Magnetic from './Magnetic.jsx'
 import LiveTime from './LiveTime.jsx'
+import Wave from './Wave.jsx'
 
 export default function Contact({ data }) {
   const root = useRef(null)
@@ -24,6 +25,7 @@ export default function Contact({ data }) {
 
   return (
     <section className="contact" id="contact" ref={root}>
+      <Wave />
       <div className="shell">
         <span className="eyebrow contact__eyebrow">{c.label}</span>
 
