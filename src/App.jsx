@@ -13,6 +13,7 @@ import About from './components/About.jsx'
 import Stats from './components/Stats.jsx'
 import Expertise from './components/Expertise.jsx'
 import Experience from './components/Experience.jsx'
+import Gallery from './components/Gallery.jsx'
 import Skills from './components/Skills.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
@@ -48,6 +49,7 @@ export default function App() {
         <Stats data={data} />
         <Expertise data={data} />
         <Experience data={data} />
+        <Gallery data={data} />
         <Skills data={data} />
         <Contact data={data} />
       </main>

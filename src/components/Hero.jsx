@@ -21,8 +21,8 @@ export default function Hero({ data, start }) {
         .from('.hero__portrait', { clipPath: 'inset(100% 0 0 0)', duration: 1.3 }, 0.4)
 
       // Subtle parallax on the portrait while scrolling the hero.
-      gsap.to('.hero__plate', {
-        yPercent: 14,
+      gsap.to('.hero__img', {
+        yPercent: 12,
         ease: 'none',
         scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
       })
@@ -54,12 +54,13 @@ export default function Hero({ data, start }) {
           </h1>
         </div>
 
-        <figure className="hero__portrait" aria-hidden>
-          {/* Monogram plate — swap for a real photograph when available */}
-          <div className="hero__plate">
-            <span className="display">SN</span>
-            <span className="mono">EST. 2016 · GOVT. OF INDIA</span>
+        <figure className="hero__portrait">
+          <div className="hero__portrait-frame">
+            <div className="hero__portrait-inner">
+              <img className="hero__img" src={data.hero.portrait} alt={data.meta.name} loading="eager" />
+            </div>
           </div>
+          <figcaption className="hero__portrait-cap mono">{data.hero.portraitCaption}</figcaption>
         </figure>
 
         <div className="hero__body">

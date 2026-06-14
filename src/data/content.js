@@ -35,6 +35,24 @@ export const content = {
     intro:
       'I build secure, compliant digital infrastructure for the Government of India — and steward the responsible adoption of AI across the public sector.',
     tags: ['Nodal Officer · AI Governance', 'Digital Transformation', 'Mission-Critical Systems'],
+    portrait: '/photos/hero.jpg',
+    portraitCaption: 'BBMB · 50 Years of National Service',
+  },
+
+  gallery: {
+    label: 'In the field',
+    title: 'Moments',
+    intro: 'Conferences, recognitions and public-sector milestones — leadership in practice.',
+    items: [
+      { src: '/photos/speak.jpg', title: 'Speaking on AI & Automation', meta: 'AI Conference & Workshop · 2026' },
+      { src: '/photos/panel.jpg', title: 'Transforming Industry 4.0', meta: 'Panel · The Future Workforce' },
+      { src: '/photos/award.jpg', title: 'Recognised on stage', meta: 'Punjab School Education Board' },
+      { src: '/photos/awardees.jpg', title: 'Among the honoured', meta: 'AI Conference · 2026' },
+      { src: '/photos/forum.jpg', title: 'In dialogue', meta: 'Public-sector technology forum' },
+      { src: '/photos/wd1.jpg', title: 'The spirit of womanhood', meta: "International Women's Day · BBMB" },
+      { src: '/photos/wd2.jpg', title: 'Celebrating together', meta: 'BBMB · Chandigarh' },
+      { src: '/photos/mentor.jpg', title: 'Community & mentorship', meta: 'Bhakra Beas Management Board' },
+    ],
   },
 
   about: {
