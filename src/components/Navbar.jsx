@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getLenis } from './SmoothScroll.jsx'
 import LiveTime from './LiveTime.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 
 export default function Navbar({ data }) {
   const [open, setOpen] = useState(false)
@@ -55,13 +56,16 @@ export default function Navbar({ data }) {
           </span>
         </div>
 
-        <button
-          className={`nav__burger ${open ? 'is-open' : ''}`}
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Menu"
-        >
-          <span /><span />
-        </button>
+        <div className="nav__controls">
+          <ThemeToggle />
+          <button
+            className={`nav__burger ${open ? 'is-open' : ''}`}
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Menu"
+          >
+            <span /><span />
+          </button>
+        </div>
       </div>
 
       {/* Mobile overlay */}
